@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FEF8F2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Bloom — Grow into yourself</title>
+  <meta name="description" content="The first weight loss app you actually want to open every day. Built on habit science, not guilt.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='36' fill='%23FDE8EE'/><text y='130' x='20' font-size='120'>🌸</text></svg>">
+  <meta name="apple-mobile-web-app-title" content="Bloom">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="design-system.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+
+<!-- ============================================================
+     ONBOARDING FLOW
+============================================================ -->
+<div id="onboarding" class="app-shell" style="display:none">
+  <div class="progress-dots" style="padding-top: 56px;">
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+
+  <!-- Step 0: Welcome -->
+  <div class="onboarding-step" style="display:flex; flex-direction:column; padding:32px 28px 40px; min-height:calc(100vh - 60px);">
+    <div class="blob" style="width:280px;height:280px;background:var(--grad-dawn);opacity:0.6;top:-60px;right:-80px;"></div>
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; position:relative; z-index:1;">
+      <div style="font-size:3.5rem; margin-bottom:20px;">🌸</div>
+      <h1 class="display-xl" style="margin-bottom:16px;">
+        You deserve to <span class="display-italic">feel good</span><br>in your body.
+      </h1>
+      <p class="body-lg" style="color:var(--bloom-mid); margin-bottom:40px;">
+        Bloom helps you build tiny daily habits that compound into a life you love — no guilt, no obsession, no calorie counting.
+      </p>
+      <div style="background:var(--bloom-blush); border-radius:var(--r-lg); padding:16px 20px; margin-bottom:32px;">
+        <p class="body-sm" style="color:var(--bloom-mid); font-style:italic;">"This is the first app I actually <em>want</em> to open every day."</p>
+        <p class="label-sm" style="margin-top:6px;">— Our goal for you</p>
+      </div>
+    </div>
+    <button class="btn btn-rose btn-lg btn-block" onclick="OnboardingFlow.next()">Start blooming →</button>
+    <p class="body-sm" style="color:var(--bloom-light);text-align:center;margin-top:16px;">Takes less than 3 minutes</p>
+  </div>
+
+  <!-- Step 1: Name -->
+  <div class="onboarding-step" style="display:none; flex-direction:column; padding:32px 28px 40px; min-height:calc(100vh - 60px);">
+    <div class="blob" style="width:200px;height:200px;background:var(--grad-sage);opacity:0.4;bottom:100px;left:-60px;"></div>
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; position:relative; z-index:1;">
+      <p class="label-sm" style="margin-bottom:12px;">Let's get personal</p>
+      <h2 class="display-md" style="margin-bottom:32px;">What should we<br>call you?</h2>
+      <div class="input-group" style="margin-bottom:40px;">
+        <input type="text" id="name-input" placeholder="Your first name" class="bloom-input"
+          style="width:100%;padding:18px 20px;border-radius:var(--r-lg);border:2px solid rgba(44,36,56,0.1);background:rgba(255,255,255,0.8);font-family:var(--font-body);font-size:var(--text-xl);color:var(--bloom-dark);outline:none;transition:border-color var(--t-mid);"
+          oninput="BloomState.user.name=this.value" onfocus="this.style.borderColor='var(--bloom-rose)'" onblur="this.style.borderColor='rgba(44,36,56,0.1)'">
+      </div>
+      <div style="background:var(--bloom-blush);border-radius:var(--r-lg);padding:16px 20px;margin-bottom:32px;">
+        <p class="body-sm" style="color:var(--bloom-mid);">💕 We\'ll personalize everything just for you. No judgment. Only support.</p>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-lg btn-block" onclick="OnboardingFlow.next()">Continue →</button>
+  </div>
+
+  <!-- Step 2: Age / Persona -->
+  <div class="onboarding-step" style="display:none; flex-direction:column; padding:32px 28px 40px; min-height:calc(100vh - 60px);">
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+      <p class="label-sm" style="margin-bottom:12px;">Your life, your pace</p>
+      <h2 class="display-md" style="margin-bottom:8px;">Which feels most like you?</h2>
+      <p class="body-sm" style="color:var(--bloom-mid);margin-bottom:28px;">This shapes how Bloom fits into your actual day.</p>
+      <div class="choice-grid">
+        <button class="choice-btn" data-group="persona" data-value="teen" onclick="selectChoice(this,'persona');BloomState.user.persona='teen'">
+          <div class="choice-emoji">📚</div>
+          <div style="font-weight:600">Student</div>
+          <div style="color:var(--bloom-mid);font-size:12px;margin-top:4px">School life</div>
+        </button>
+        <button class="choice-btn" data-group="persona" data-value="student" onclick="selectChoice(this,'persona');BloomState.user.persona='student'">
+          <div class="choice-emoji">🎓</div>
+          <div style="font-weight:600">Uni student</div>
+          <div style="color:var(--bloom-mid);font-size:12px;margin-top:4px">Campus life</div>
+        </button>
+        <button class="choice-btn" data-group="persona" data-value="professional" onclick="selectChoice(this,'persona');BloomState.user.persona='professional'">
+          <div class="choice-emoji">💼</div>
+          <div style="font-weight:600">Working woman</div>
+          <div style="color:var(--bloom-mid);font-size:12px;margin-top:4px">Career first</div>
+        </button>
+        <button class="choice-btn" data-group="persona" data-value="mother" onclick="selectChoice(this,'persona');BloomState.user.persona='mother'">
+          <div class="choice-emoji">🤱</div>
+          <div style="font-weight:600">Busy mum</div>
+          <div style="color:var(--bloom-mid);font-size:12px;margin-top:4px">Family focus</div>
+        </button>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-lg btn-block" onclick="OnboardingFlow.next()">That's me →</button>
+  </div>
+
+  <!-- Step 3: Goals -->
+  <div class="onboarding-step" style="display:none; flex-direction:column; padding:32px 28px 40px; min-height:calc(100vh - 60px);">
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+      <p class="label-sm" style="margin-bottom:12px;">Your why</p>
+      <h2 class="display-md" style="margin-bottom:8px;">What do you want to feel?</h2>
+      <p class="body-sm" style="color:var(--bloom-mid);margin-bottom:28px;">Pick all that resonate — there's no wrong answer.</p>
+      <div class="choice-grid">
+        <button class="choice-btn" data-group="goal" onclick="this.classList.toggle('selected')">
+          <div class="choice-emoji">⚡</div>
+          <div style="font-weight:600">More energy</div>
+        </button>
+        <button class="choice-btn" data-group="goal" onclick="this.classList.toggle('selected')">
+          <div class="choice-emoji">😌</div>
+          <div style="font-weight:600">Less stress</div>
+        </button>
+        <button class="choice-btn" data-group="goal" onclick="this.classList.toggle('selected')">
+          <div class="choice-emoji">💪</div>
+          <div style="font-weight:600">Feel stronger</div>
+        </button>
+        <button class="choice-btn" data-group="goal" onclick="this.classList.toggle('selected')">
+          <div class="choice-emoji">🥗</div>
+          <div style="font-weight:600">Eat better</div>
+        </button>
+        <button class="choice-btn" data-group="goal" onclick="this.classList.toggle('selected')">
+          <div class="choice-emoji">😴</div>
+          <div style="font-weight:600">Sleep deeper</div>
+        </button>
+        <button class="choice-btn" data-group="goal" onclick="this.classList.toggle('selected')">
+          <div class="choice-emoji">✨</div>
+          <div style="font-weight:600">Feel confident</div>
+        </button>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-lg btn-block" onclick="OnboardingFlow.next()">These are my goals →</button>
+  </div>
+
+  <!-- Step 4: Movement level -->
+  <div class="onboarding-step" style="display:none; flex-direction:column; padding:32px 28px 40px; min-height:calc(100vh - 60px);">
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+      <p class="label-sm" style="margin-bottom:12px;">Meet you where you are</p>
+      <h2 class="display-md" style="margin-bottom:8px;">How active are you right now?</h2>
+      <p class="body-sm" style="color:var(--bloom-mid);margin-bottom:28px;">Honestly. We start from where you actually are.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px;">
+        <button class="choice-btn" style="text-align:left;display:flex;align-items:center;gap:16px;grid-column:unset" data-group="movement" onclick="selectChoice(this,'movement');BloomState.user.movementLevel='none'">
+          <span style="font-size:1.5rem">🛋️</span>
+          <div><div style="font-weight:600">Mostly sitting</div><div style="color:var(--bloom-mid);font-size:12px">Desk job or school, low activity</div></div>
+        </button>
+        <button class="choice-btn" style="text-align:left;display:flex;align-items:center;gap:16px;grid-column:unset" data-group="movement" onclick="selectChoice(this,'movement');BloomState.user.movementLevel='light'">
+          <span style="font-size:1.5rem">🚶‍♀️</span>
+          <div><div style="font-weight:600">Light movement</div><div style="color:var(--bloom-mid);font-size:12px">Some walking, occasional exercise</div></div>
+        </button>
+        <button class="choice-btn" style="text-align:left;display:flex;align-items:center;gap:16px;grid-column:unset" data-group="movement" onclick="selectChoice(this,'movement');BloomState.user.movementLevel='moderate'">
+          <span style="font-size:1.5rem">🏃‍♀️</span>
+          <div><div style="font-weight:600">Moderate</div><div style="color:var(--bloom-mid);font-size:12px">Active a few times a week</div></div>
+        </button>
+        <button class="choice-btn" style="text-align:left;display:flex;align-items:center;gap:16px;grid-column:unset" data-group="movement" onclick="selectChoice(this,'movement');BloomState.user.movementLevel='active'">
+          <span style="font-size:1.5rem">🏋️‍♀️</span>
+          <div><div style="font-weight:600">Already active</div><div style="color:var(--bloom-mid);font-size:12px">Regular workouts, just want better habits</div></div>
+        </button>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-lg btn-block" onclick="OnboardingFlow.next()">Honest answer given →</button>
+  </div>
+
+  <!-- Step 5: Confidence -->
+  <div class="onboarding-step" style="display:none; flex-direction:column; padding:32px 28px 40px; min-height:calc(100vh - 60px);">
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+      <p class="label-sm" style="margin-bottom:12px;">No wrong answer</p>
+      <h2 class="display-md" style="margin-bottom:8px;">How confident do you feel about making changes?</h2>
+      <p class="body-sm" style="color:var(--bloom-mid);margin-bottom:40px;">This tells us how gently to start — and where you need the most support.</p>
+      <div style="margin-bottom:48px;">
+        <input type="range" min="1" max="5" value="3" id="confidence-slider"
+          oninput="syncSlider(this);BloomState.user.confidenceScore=parseInt(this.value);document.getElementById('conf-label').textContent=confLabels[this.value-1]"
+          style="--val:50%">
+        <div id="conf-label" style="text-align:center;margin-top:20px;font-family:var(--font-display);font-size:var(--text-xl);color:var(--bloom-dark)">Somewhere in the middle</div>
+        <div style="display:flex;justify-content:space-between;margin-top:8px;">
+          <span class="body-sm" style="color:var(--bloom-light)">Not at all</span>
+          <span class="body-sm" style="color:var(--bloom-light)">Very confident</span>
+        </div>
+      </div>
+      <div style="background:var(--bloom-blush);border-radius:var(--r-lg);padding:16px 20px;">
+        <p class="body-sm" style="color:var(--bloom-mid)">💕 Whatever you answered, Bloom meets you exactly there. Low confidence = extra gentle start. High confidence = we build faster.</p>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-lg btn-block" onclick="OnboardingFlow.next()">That's where I am →</button>
+  </div>
+
+  <!-- Step 6: Ready -->
+  <div class="onboarding-step" style="display:none; flex-direction:column; padding:32px 28px 40px; min-height:calc(100vh - 60px);">
+    <div class="blob" style="width:300px;height:300px;background:var(--grad-rose);opacity:0.3;top:-80px;right:-80px;"></div>
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; position:relative; z-index:1;">
+      <div style="font-size:4rem; margin-bottom:24px; text-align:center;">🌺</div>
+      <h2 class="display-lg" style="text-align:center;margin-bottom:16px;">
+        <span id="ready-name">Your</span> personal<br><span class="display-italic">Bloom plan</span><br>is ready.
+      </h2>
+      <p class="body-lg" style="text-align:center;color:var(--bloom-mid);margin-bottom:40px;">We created a gentle, joyful daily routine that fits your life. No overwhelm. Just tiny wins, every day.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:40px;">
+        <div style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.7);border-radius:var(--r-lg);padding:14px 16px;">
+          <span style="font-size:1.25rem">🌅</span>
+          <span class="body-sm"><strong>Morning</strong> — 2 min check-in + 1 tiny habit</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.7);border-radius:var(--r-lg);padding:14px 16px;">
+          <span style="font-size:1.25rem">☀️</span>
+          <span class="body-sm"><strong>Midday</strong> — Water reminder + mindful moment</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.7);border-radius:var(--r-lg);padding:14px 16px;">
+          <span style="font-size:1.25rem">🌙</span>
+          <span class="body-sm"><strong>Evening</strong> — Reflection + tomorrow\'s intention</span>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-rose btn-lg btn-block" onclick="completeOnboarding()">Start my first day 🌸</button>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     MAIN APP
+============================================================ -->
+<div id="main-app" style="display:none">
+  <div class="app-shell">
+
+    <!-- ======= HOME ======= -->
+    <div id="home" class="page active">
+      <!-- Background blobs -->
+      <div class="blob" style="width:260px;height:260px;background:var(--grad-dawn);opacity:0.5;top:-40px;right:-60px;"></div>
+      <div class="blob" style="width:180px;height:180px;background:var(--grad-sage);opacity:0.3;bottom:200px;left:-50px;animation-delay:-3s;"></div>
+
+      <!-- Header -->
+      <div class="page-header" style="position:relative;z-index:1;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div>
+            <p class="label-sm" id="greeting-text">Good morning, gorgeous 🌸</p>
+            <h1 class="display-md" style="margin-top:4px;">Today is a<br><span class="display-italic">fresh start</span></h1>
+          </div>
+          <div style="text-align:center;">
+            <div class="streak-badge">🔥 <span id="streak-count">7</span> days</div>
+            <p class="body-sm" style="color:var(--bloom-mid);margin-top:6px;">streak</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Ring Card -->
+      <div class="section" style="position:relative;z-index:1;">
+        <div class="card" style="display:flex;align-items:center;gap:20px;">
+          <div style="position:relative;flex-shrink:0;">
+            <svg id="home-ring" width="88" height="88" class="progress-ring">
+              <defs>
+                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color:#F2A8B8"/>
+                  <stop offset="100%" style="stop-color:#D4C5E8"/>
+                </linearGradient>
+              </defs>
+              <circle class="progress-ring__track" cx="44" cy="44" r="36" stroke-width="6"/>
+              <circle class="progress-ring__fill" cx="44" cy="44" r="36" stroke-width="6" stroke-dasharray="226" stroke-dashoffset="80"/>
+            </svg>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+              <span style="font-family:var(--font-display);font-size:1.1rem;font-weight:400;" id="ring-pct">64%</span>
+            </div>
+          </div>
+          <div>
+            <p class="label-sm">Today's progress</p>
+            <p class="display-md" style="margin:4px 0;">Looking <span class="display-italic">beautiful</span></p>
+            <p class="body-sm" style="color:var(--bloom-mid);">4 of 6 habits done · <span id="wins-count">34</span> total wins</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mood Check-in -->
+      <div class="section" style="position:relative;z-index:1;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <h2 class="display-md" style="font-size:var(--text-xl);">How are you feeling?</h2>
+        </div>
+        <div class="emotion-row">
+          <button class="emotion-btn" data-mood="great" onclick="setMood('great')">
+            <span>🌟</span><span class="label">Great</span>
+          </button>
+          <button class="emotion-btn" data-mood="good" onclick="setMood('good')">
+            <span>😊</span><span class="label">Good</span>
+          </button>
+          <button class="emotion-btn selected" data-mood="okay" onclick="setMood('okay')">
+            <span>🌸</span><span class="label">Okay</span>
+          </button>
+          <button class="emotion-btn" data-mood="tired" onclick="setMood('tired')">
+            <span>😴</span><span class="label">Tired</span>
+          </button>
+          <button class="emotion-btn" data-mood="low" onclick="setMood('low')">
+            <span>☁️</span><span class="label">Low</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Today's Habits -->
+      <div class="section" style="position:relative;z-index:1;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <h2 class="display-md" style="font-size:var(--text-xl);">Today's tiny wins</h2>
+          <span class="tag">Tap to complete</span>
+        </div>
+        <div id="habits-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+
+      <!-- Water Tracker -->
+      <div class="section" id="water-section" style="position:relative;z-index:1;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <div>
+              <h3 style="font-weight:600">Hydration</h3>
+              <p class="body-sm" style="color:var(--bloom-mid);" id="water-label">3 of 8 glasses</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="addWater()">+ Glass</button>
+          </div>
+          <div id="water-drops" class="water-drops"></div>
+        </div>
+      </div>
+
+      <!-- Future Self Message (Secret Feature) -->
+      <div class="section" style="position:relative;z-index:1;">
+        <div class="card" style="background:linear-gradient(135deg,rgba(212,197,232,0.3),rgba(184,212,192,0.3));border-color:rgba(212,197,232,0.4);">
+          <div style="display:flex;gap:12px;align-items:flex-start;">
+            <span style="font-size:1.5rem;flex-shrink:0;">💌</span>
+            <div>
+              <p class="label-sm" style="margin-bottom:8px;">Message from your future self</p>
+              <p class="body-sm" style="color:var(--bloom-dark);font-style:italic;line-height:1.7;" id="future-self-msg">You taught me that nourishing yourself isn't a punishment. It took time. It was worth it.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Loop: Today's Schedule -->
+      <div class="section" style="position:relative;z-index:1;">
+        <h2 class="display-md" style="font-size:var(--text-xl);margin-bottom:16px;">Your <span class="display-italic">daily loop</span></h2>
+        <div class="card">
+          <div class="time-block">
+            <div class="time-label">🌅 AM</div>
+            <div class="time-content">
+              <strong>Morning (2 min)</strong>
+              <p>Mood check-in → drink water first → set intention for the day</p>
+            </div>
+          </div>
+          <div class="time-block">
+            <div class="time-label">☀️ PM</div>
+            <div class="time-content">
+              <strong>Midday (30 sec)</strong>
+              <p>Water check → mindful eating reminder → movement nudge if needed</p>
+            </div>
+          </div>
+          <div class="time-block">
+            <div class="time-label">🌙 EVE</div>
+            <div class="time-content">
+              <strong>Evening (2 min)</strong>
+              <p>Garden blooms → log your tiny wins → tomorrow's intention</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Breathing Quick Access -->
+      <div class="section" style="position:relative;z-index:1;">
+        <div class="card card-sm" style="display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,rgba(184,212,192,0.3),rgba(212,197,232,0.3));">
+          <span style="font-size:2rem;flex-shrink:0">🫁</span>
+          <div style="flex:1">
+            <p style="font-weight:600;font-size:14px">Feeling stressed?</p>
+            <p class="body-sm" style="color:var(--bloom-mid)">3-minute breathing reset</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="startBreathingExercise()" style="flex-shrink:0">Start</button>
+        </div>
+      </div>
+
+      <!-- Daily Quote -->
+      <div class="section" style="position:relative;z-index:1;">
+        <div style="padding:20px;text-align:center;color:var(--bloom-mid);" id="daily-quote" class="body-sm"></div>
+      </div>
+    </div>
+
+
+    <!-- ======= HABITS ======= -->
+    <div id="habits" class="page">
+      <div class="blob" style="width:220px;height:220px;background:var(--grad-sage);opacity:0.35;top:-40px;left:-60px;"></div>
+
+      <div class="page-header" style="position:relative;z-index:1;">
+        <p class="label-sm">Your journey</p>
+        <h1 class="display-md" style="margin-top:4px;">Habit <span class="display-italic">Garden</span></h1>
+        <p class="body-sm" style="color:var(--bloom-mid);margin-top:8px;">Every day you show up, something blooms.</p>
+      </div>
+
+      <!-- Garden Grid (28-day view) -->
+      <div class="section" style="position:relative;z-index:1;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <h3 style="font-weight:600">28-day garden</h3>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span style="width:10px;height:10px;border-radius:2px;background:#FDE8EE;display:inline-block;"></span>
+              <span class="body-sm" style="color:var(--bloom-mid);font-size:11px">Seed</span>
+              <span style="width:10px;height:10px;border-radius:2px;background:#E88A9E;display:inline-block;"></span>
+              <span class="body-sm" style="color:var(--bloom-mid);font-size:11px">Full bloom</span>
+            </div>
+          </div>
+          <div id="garden-grid" class="garden-grid"></div>
+        </div>
+      </div>
+
+      <!-- Habit Replacement Engine -->
+      <div class="section" style="position:relative;z-index:1;">
+        <h2 class="display-md" style="font-size:var(--text-xl);margin-bottom:16px;">Habit <span class="display-italic">swaps</span></h2>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="card card-sm" style="border-left:3px solid var(--bloom-rose);">
+            <p class="label-sm" style="margin-bottom:6px;">When you want to snack from boredom</p>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="color:var(--bloom-light);text-decoration:line-through;font-size:14px">Open the fridge 🍕</span>
+              <span style="color:var(--bloom-mid)">→</span>
+              <span style="color:var(--bloom-dark);font-size:14px;font-weight:500">Drink water first 💧</span>
+            </div>
+            <p class="body-sm" style="color:var(--bloom-mid);margin-top:6px;font-size:12px">Hunger & thirst feel identical. 73% of the time, water resolves it.</p>
+          </div>
+          <div class="card card-sm" style="border-left:3px solid var(--bloom-sage);">
+            <p class="label-sm" style="margin-bottom:6px;">When you're stressed and want comfort food</p>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="color:var(--bloom-light);text-decoration:line-through;font-size:14px">Stress eat 🍫</span>
+              <span style="color:var(--bloom-mid)">→</span>
+              <span style="color:var(--bloom-dark);font-size:14px;font-weight:500">3 deep breaths + tea ☕</span>
+            </div>
+            <p class="body-sm" style="color:var(--bloom-mid);margin-top:6px;font-size:12px">Cortisol drops within 60 seconds of slow breathing.</p>
+          </div>
+          <div class="card card-sm" style="border-left:3px solid var(--bloom-lavender);">
+            <p class="label-sm" style="margin-bottom:6px;">When you're about to skip movement</p>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="color:var(--bloom-light);text-decoration:line-through;font-size:14px">Skip it 🛋️</span>
+              <span style="color:var(--bloom-mid)">→</span>
+              <span style="color:var(--bloom-dark);font-size:14px;font-weight:500">5-min walk, then decide 🚶‍♀️</span>
+            </div>
+            <p class="body-sm" style="color:var(--bloom-mid);margin-top:6px;font-size:12px">The 2-minute rule: start tiny. Most people continue once started.</p>
+          </div>
+          <div class="card card-sm" style="border-left:3px solid var(--bloom-peach);">
+            <p class="label-sm" style="margin-bottom:6px;">When you eat while scrolling</p>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="color:var(--bloom-light);text-decoration:line-through;font-size:14px">Phone at meals 📱</span>
+              <span style="color:var(--bloom-mid)">→</span>
+              <span style="color:var(--bloom-dark);font-size:14px;font-weight:500">Phone face-down 📵</span>
+            </div>
+            <p class="body-sm" style="color:var(--bloom-mid);margin-top:6px;font-size:12px">Distracted eating = 35% more food consumed. Mindful eating = satisfaction sooner.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Growth Mindset Section -->
+      <div class="section" style="position:relative;z-index:1;">
+        <h2 class="display-md" style="font-size:var(--text-xl);margin-bottom:16px;">Mindset <span class="display-italic">score</span></h2>
+        <div class="card" style="background:linear-gradient(135deg,rgba(212,197,232,0.3),rgba(184,212,192,0.2));">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <div>
+              <p class="label-sm" style="margin-bottom:4px;">Growth mindset</p>
+              <p class="display-md">72 <span style="font-size:var(--text-sm);color:var(--bloom-mid)">/ 100</span></p>
+            </div>
+            <span style="font-size:2.5rem;">🧠</span>
+          </div>
+          <div style="height:8px;background:rgba(44,36,56,0.08);border-radius:var(--r-full);overflow:hidden;">
+            <div style="height:100%;width:72%;background:var(--grad-rose);border-radius:var(--r-full);transition:width 1s var(--ease-out);"></div>
+          </div>
+          <p class="body-sm" style="color:var(--bloom-mid);margin-top:12px;" id="mindset-reframe">"Missing one day shows you had a hard day — not that you're failing."</p>
+          <button class="btn btn-ghost btn-sm" style="margin-top:12px;width:100%;" onclick="document.getElementById('mindset-reframe').textContent='\"'+GrowthMindset.getReframe('setback')+'\"';showToast('New perspective unlocked 💡')">New perspective</button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ======= LEARN ======= -->
+    <div id="learn" class="page">
+      <div class="blob" style="width:240px;height:240px;background:var(--grad-rose);opacity:0.25;top:-60px;right:-60px;"></div>
+
+      <div class="page-header" style="position:relative;z-index:1;">
+        <p class="label-sm">Science made simple</p>
+        <h1 class="display-md" style="margin-top:4px;">Your <span class="display-italic">Bloom</span> education</h1>
+        <p class="body-sm" style="color:var(--bloom-mid);margin-top:8px;">Evidence-based, guilt-free, always encouraging.</p>
+      </div>
+
+      <!-- Identity Evolution (secret feature) -->
+      <div class="section" style="position:relative;z-index:1;">
+        <div class="card" style="background:linear-gradient(135deg,#2C2438,#3D3050);color:white;">
+          <p class="label-sm" style="color:rgba(255,255,255,0.5);margin-bottom:12px;">✨ Identity evolution</p>
+          <p class="display-md" style="color:white;margin-bottom:8px;">You're becoming someone who <span style="color:var(--bloom-rose)">nourishes herself</span>.</p>
+          <p class="body-sm" style="color:rgba(255,255,255,0.65);margin-bottom:20px;">Identity-based habits stick 3× longer than goal-based ones. You don't just "want to be healthier" — you <em>are</em> someone who makes healthy choices.</p>
+          <div style="display:flex;gap:8px;">
+            <span class="tag" style="background:rgba(242,168,184,0.2);color:var(--bloom-rose)">Level 2 of 5</span>
+            <span class="tag" style="background:rgba(184,212,192,0.2);color:var(--bloom-sage)">Growing daily</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Science cards -->
+      <div class="section" style="position:relative;z-index:1;">
+        <h2 class="display-md" style="font-size:var(--text-xl);margin-bottom:16px;">Today's <span class="display-italic">insight</span></h2>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="card card-sm">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <span style="font-size:1.75rem;flex-shrink:0;">🧬</span>
+              <div>
+                <h3 style="font-weight:600;margin-bottom:6px;">Why small habits beat big goals</h3>
+                <p class="body-sm" style="color:var(--bloom-mid);">Your brain releases dopamine on the <em>anticipation</em> of reward, not just the reward. Tiny daily wins create a neurological reward loop that makes healthy behavior feel good naturally.</p>
+              </div>
+            </div>
+          </div>
+          <div class="card card-sm">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <span style="font-size:1.75rem;flex-shrink:0;">💤</span>
+              <div>
+                <h3 style="font-weight:600;margin-bottom:6px;">Sleep is your secret weapon</h3>
+                <p class="body-sm" style="color:var(--bloom-mid);">Poor sleep increases ghrelin (hunger hormone) by 28% and reduces leptin (fullness hormone). You're not weak-willed when tired — you're literally fighting your biology.</p>
+              </div>
+            </div>
+          </div>
+          <div class="card card-sm">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <span style="font-size:1.75rem;flex-shrink:0;">🌊</span>
+              <div>
+                <h3 style="font-weight:600;margin-bottom:6px;">Hunger vs thirst: the mix-up</h3>
+                <p class="body-sm" style="color:var(--bloom-mid);">The brain processes hunger and thirst in the same region. Drinking water when you feel hungry resolves cravings 73% of the time. Your water habit is working harder than you know.</p>
+              </div>
+            </div>
+          </div>
+          <div class="card card-sm">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <span style="font-size:1.75rem;flex-shrink:0;">😌</span>
+              <div>
+                <h3 style="font-weight:600;margin-bottom:6px;">Stress and the cortisol loop</h3>
+                <p class="body-sm" style="color:var(--bloom-mid);">Chronic stress elevates cortisol, which increases fat storage — especially around the belly. Managing stress <em>is</em> managing your body. That's why Bloom includes the calm-down toolkit.</p>
+              </div>
+            </div>
+          </div>
+          <div class="card card-sm">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <span style="font-size:1.75rem;flex-shrink:0;">🌸</span>
+              <div>
+                <h3 style="font-weight:600;margin-bottom:6px;">Non-scale victories count</h3>
+                <p class="body-sm" style="color:var(--bloom-mid);">Better sleep, clearer skin, more energy, less brain fog, stronger nails — all real results of the habits you're building. The scale is one data point. Your life is the full picture.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Behavior Myths -->
+      <div class="section" style="position:relative;z-index:1;">
+        <h2 class="display-md" style="font-size:var(--text-xl);margin-bottom:16px;">Myths <span class="display-italic">debunked</span></h2>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,0.6);padding:16px;border-radius:var(--r-lg);">
+            <span style="color:#E88A9E;font-weight:700;flex-shrink:0;">✗</span>
+            <div>
+              <p style="font-size:13px;font-weight:600;text-decoration:line-through;color:var(--bloom-mid)">"No pain, no gain."</p>
+              <p class="body-sm" style="color:var(--bloom-dark);margin-top:4px;">Sustainable change feels manageable. Discomfort that makes you quit isn't progress — it's dropout training.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,0.6);padding:16px;border-radius:var(--r-lg);">
+            <span style="color:#E88A9E;font-weight:700;flex-shrink:0;">✗</span>
+            <div>
+              <p style="font-size:13px;font-weight:600;text-decoration:line-through;color:var(--bloom-mid)">"You need to count every calorie."</p>
+              <p class="body-sm" style="color:var(--bloom-dark);margin-top:4px;">Research shows calorie counting increases stress and disordered eating patterns in women. Bloom uses hunger awareness instead.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,0.6);padding:16px;border-radius:var(--r-lg);">
+            <span style="color:#E88A9E;font-weight:700;flex-shrink:0;">✗</span>
+            <div>
+              <p style="font-size:13px;font-weight:600;text-decoration:line-through;color:var(--bloom-mid)">"You broke your streak. Start over."</p>
+              <p class="body-sm" style="color:var(--bloom-dark);margin-top:4px;">The "all-or-nothing" trap is the #1 reason people quit. One missed day doesn't erase progress. Returning is the habit.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ======= PROGRESS ======= -->
+    <div id="progress" class="page">
+      <div class="blob" style="width:200px;height:200px;background:var(--grad-sage);opacity:0.4;top:-30px;right:-50px;"></div>
+
+      <div class="page-header" style="position:relative;z-index:1;">
+        <p class="label-sm">Your story so far</p>
+        <h1 class="display-md" style="margin-top:4px;">Real <span class="display-italic">progress</span></h1>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="section" style="position:relative;z-index:1;">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+          <div class="card card-sm" style="text-align:center;padding:20px 12px;">
+            <p style="font-family:var(--font-display);font-size:var(--text-3xl);font-weight:300;color:var(--bloom-rose)">7</p>
+            <p class="label-sm" style="margin-top:4px;">Day streak</p>
+          </div>
+          <div class="card card-sm" style="text-align:center;padding:20px 12px;">
+            <p style="font-family:var(--font-display);font-size:var(--text-3xl);font-weight:300;color:var(--bloom-sage)">34</p>
+            <p class="label-sm" style="margin-top:4px;">Total wins</p>
+          </div>
+          <div class="card card-sm" style="text-align:center;padding:20px 12px;">
+            <p style="font-family:var(--font-display);font-size:var(--text-3xl);font-weight:300;color:var(--bloom-lavender)">12</p>
+            <p class="label-sm" style="margin-top:4px;">Best streak</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tiny Wins Vault (secret feature) -->
+      <div class="section" style="position:relative;z-index:1;">
+        <h2 class="display-md" style="font-size:var(--text-xl);margin-bottom:16px;">Tiny Wins <span class="display-italic">Vault</span> 🏆</h2>
+        <div class="card" style="background:linear-gradient(135deg,rgba(253,232,238,0.8),rgba(253,218,179,0.5));">
+          <p class="body-sm" style="color:var(--bloom-mid);margin-bottom:16px;">Every small act counts. These are real wins — even when they don't feel like it.</p>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <span style="font-size:1.25rem">💧</span>
+              <div>
+                <p style="font-size:13px;font-weight:600">Hit hydration goal 3 days in a row</p>
+                <p style="font-size:11px;color:var(--bloom-mid)">Your kidneys are happier. Your skin is clearer.</p>
+              </div>
+              <span class="streak-badge" style="margin-left:auto;flex-shrink:0">+3</span>
+            </div>
+            <div style="height:1px;background:rgba(44,36,56,0.06);"></div>
+            <div style="display:flex;gap:12px;align-items:center;">
+              <span style="font-size:1.25rem">🌅</span>
+              <div>
+                <p style="font-size:13px;font-weight:600">Completed morning check-in 7 days</p>
+                <p style="font-size:11px;color:var(--bloom-mid)">You're building a morning identity.</p>
+              </div>
+              <span class="streak-badge" style="margin-left:auto;flex-shrink:0">+7</span>
+            </div>
+            <div style="height:1px;background:rgba(44,36,56,0.06);"></div>
+            <div style="display:flex;gap:12px;align-items:center;">
+              <span style="font-size:1.25rem">📵</span>
+              <div>
+                <p style="font-size:13px;font-weight:600">Ate without phone twice this week</p>
+                <p style="font-size:11px;color:var(--bloom-mid)">Mindful eating. This matters more than you know.</p>
+              </div>
+              <span class="streak-badge" style="margin-left:auto;flex-shrink:0">+2</span>
+            </div>
+            <div style="height:1px;background:rgba(44,36,56,0.06);"></div>
+            <div style="display:flex;gap:12px;align-items:center;">
+              <span style="font-size:1.25rem">🚶‍♀️</span>
+              <div>
+                <p style="font-size:13px;font-weight:600">Took the stairs instead of the lift</p>
+                <p style="font-size:11px;color:var(--bloom-mid)">Small choices compound over time.</p>
+              </div>
+              <span class="streak-badge" style="margin-left:auto;flex-shrink:0">+1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Relapse Prevention Panel -->
+      <div class="section" style="position:relative;z-index:1;">
+        <h2 class="display-md" style="font-size:var(--text-xl);margin-bottom:16px;">If you miss a day <span class="display-italic">...</span></h2>
+        <div class="card" style="background:rgba(44,36,56,0.03);">
+          <p class="body-sm" style="color:var(--bloom-mid);margin-bottom:16px;">Bloom never uses guilt. Here's what happens instead:</p>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;gap:12px;">
+              <div style="width:32px;height:32px;border-radius:50%;background:var(--bloom-blush);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;font-weight:600;color:var(--bloom-rose)">1d</div>
+              <p class="body-sm" style="padding-top:6px;">"Life happened. Welcome back. Let's do one tiny thing right now."</p>
+            </div>
+            <div style="display:flex;gap:12px;">
+              <div style="width:32px;height:32px;border-radius:50%;background:rgba(184,212,192,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;font-weight:600;color:var(--bloom-sage)">3d</div>
+              <p class="body-sm" style="padding-top:6px;">"The most consistent people aren't perfect — they just return faster."</p>
+            </div>
+            <div style="display:flex;gap:12px;">
+              <div style="width:32px;height:32px;border-radius:50%;background:rgba(212,197,232,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;font-weight:600;color:var(--bloom-lavender)">7d</div>
+              <p class="body-sm" style="padding-top:6px;">"Returning after a week is harder than starting. It means you actually care."</p>
+            </div>
+            <div style="display:flex;gap:12px;">
+              <div style="width:32px;height:32px;border-radius:50%;background:rgba(253,218,179,0.4);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;font-weight:600;color:var(--bloom-peach)">30d</div>
+              <p class="body-sm" style="padding-top:6px;">"A whole month. And here you are. That's the whole story."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Non-scale victories -->
+      <div class="section" style="position:relative;z-index:1;">
+        <h2 class="display-md" style="font-size:var(--text-xl);margin-bottom:16px;">Beyond the scale 🌸</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="background:rgba(255,255,255,0.7);border-radius:var(--r-lg);padding:16px;border:1px solid rgba(44,36,56,0.06);">
+            <p style="font-size:1.5rem;margin-bottom:8px">⚡</p>
+            <p style="font-size:13px;font-weight:600">Energy levels</p>
+            <p style="font-size:11px;color:var(--bloom-mid);margin-top:4px">Feeling more consistent energy throughout the day</p>
+          </div>
+          <div style="background:rgba(255,255,255,0.7);border-radius:var(--r-lg);padding:16px;border:1px solid rgba(44,36,56,0.06);">
+            <p style="font-size:1.5rem;margin-bottom:8px">😴</p>
+            <p style="font-size:13px;font-weight:600">Sleep quality</p>
+            <p style="font-size:11px;color:var(--bloom-mid);margin-top:4px">Waking up less groggy than before starting</p>
+          </div>
+          <div style="background:rgba(255,255,255,0.7);border-radius:var(--r-lg);padding:16px;border:1px solid rgba(44,36,56,0.06);">
+            <p style="font-size:1.5rem;margin-bottom:8px">🧠</p>
+            <p style="font-size:13px;font-weight:600">Mental clarity</p>
+            <p style="font-size:11px;color:var(--bloom-mid);margin-top:4px">Less afternoon brain fog noticed</p>
+          </div>
+          <div style="background:rgba(255,255,255,0.7);border-radius:var(--r-lg);padding:16px;border:1px solid rgba(44,36,56,0.06);">
+            <p style="font-size:1.5rem;margin-bottom:8px">💕</p>
+            <p style="font-size:13px;font-weight:600">Self-relationship</p>
+            <p style="font-size:11px;color:var(--bloom-mid);margin-top:4px">Starting to treat yourself with more kindness</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ======= PROFILE ======= -->
+    <div id="profile" class="page">
+      <div class="blob" style="width:220px;height:220px;background:var(--grad-dawn);opacity:0.5;top:-40px;right:-50px;"></div>
+
+      <div class="page-header" style="position:relative;z-index:1;">
+        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:20px;">
+          <div style="width:80px;height:80px;border-radius:50%;background:var(--grad-rose);display:flex;align-items:center;justify-content:center;font-size:2.5rem;margin-bottom:16px;box-shadow:var(--shadow-glow);">🌸</div>
+          <h1 class="display-md" id="profile-name">Sophia</h1>
+          <p class="body-sm" style="color:var(--bloom-mid);margin-top:4px;">Blooming since 7 days ago ✨</p>
+          <div style="display:flex;gap:8px;margin-top:12px;">
+            <span class="tag">Working woman</span>
+            <span class="tag" style="background:rgba(184,212,192,0.3);color:var(--bloom-sage)">Identity level 2</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Premium upgrade (Ethical monetization) -->
+      <div class="section" style="position:relative;z-index:1;">
+        <div class="card" style="background:linear-gradient(135deg,#2C2438,#4A3860);color:white;text-align:center;">
+          <span style="font-size:2rem;display:block;margin-bottom:12px">✨</span>
+          <h3 style="font-family:var(--font-display);font-size:var(--text-xl);font-weight:300;color:white;margin-bottom:8px;">Bloom <em>Premium</em></h3>
+          <p style="color:rgba(255,255,255,0.65);font-size:14px;margin-bottom:20px;line-height:1.6;">AI coaching • Advanced habit science • Sleep tracking • Stress toolkit • Community access • Future Self letters</p>
+          <button class="btn btn-rose btn-block" onclick="showToast('Bloom Premium — coming soon! 🌸')">Upgrade for €6.99/month</button>
+          <p style="color:rgba(255,255,255,0.4);font-size:11px;margin-top:10px">Cancel anytime. No guilt if you do.</p>
+        </div>
+      </div>
+
+      <!-- Settings -->
+      <div class="section" style="position:relative;z-index:1;">
+        <h2 class="display-md" style="font-size:var(--text-xl);margin-bottom:16px;">Settings</h2>
+        <div style="display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,0.6);border-radius:var(--r-xl);overflow:hidden;border:1px solid rgba(44,36,56,0.06);">
+          <div class="settings-row" onclick="showToast('Notification settings')">
+            <span>🔔 Notifications</span>
+            <span style="color:var(--bloom-mid);font-size:12px">Daily reminders →</span>
+          </div>
+          <div class="settings-row" onclick="showToast('Daily goals editor')">
+            <span>🎯 Daily goals</span>
+            <span style="color:var(--bloom-mid);font-size:12px">Customize →</span>
+          </div>
+          <div class="settings-row" onclick="showToast('Water goal: 8 glasses')">
+            <span>💧 Water goal</span>
+            <span style="color:var(--bloom-mid);font-size:12px">8 glasses →</span>
+          </div>
+          <div class="settings-row" onclick="showToast('Dark mode toggle')">
+            <span>🌙 Appearance</span>
+            <span style="color:var(--bloom-mid);font-size:12px">Auto →</span>
+          </div>
+          <div class="settings-row" onclick="showToast('Privacy: your data stays yours')">
+            <span>🔒 Privacy</span>
+            <span style="color:var(--bloom-mid);font-size:12px">Your data stays yours →</span>
+          </div>
+          <div class="settings-row" onclick="resetOnboarding()" style="color:var(--bloom-rose)">
+            <span>↩ Restart onboarding</span>
+            <span style="font-size:12px">Demo only →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Philosophy -->
+      <div class="section" style="position:relative;z-index:1;">
+        <div class="card" style="background:rgba(255,255,255,0.5);">
+          <p class="label-sm" style="margin-bottom:12px;">Bloom philosophy</p>
+          <p class="body-sm" style="color:var(--bloom-mid);line-height:1.8;">
+            Bloom believes healthy weight is a <em>side effect</em> of a healthy life — not a punishment, not a war with your body, not a number to obsess over.<br><br>
+            We use behavioral science, identity psychology, and genuine compassion to help you build habits that last — and feel good along the way.<br><br>
+            <strong>Tiny wins → Identity change → Consistency → Healthy weight change.</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- Market position (for reference) -->
+      <div class="section" style="position:relative;z-index:1;">
+        <h2 class="display-md" style="font-size:var(--text-xl);margin-bottom:16px;">Why Bloom <span class="display-italic">exists</span></h2>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;justify-content:space-between;padding:12px;background:rgba(255,255,255,0.5);border-radius:var(--r-lg);">
+            <span class="body-sm"><strong>MyFitnessPal</strong></span>
+            <span style="font-size:11px;color:#E88A9E;font-weight:500">Calorie obsession 🚫</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:12px;background:rgba(255,255,255,0.5);border-radius:var(--r-lg);">
+            <span class="body-sm"><strong>Noom</strong></span>
+            <span style="font-size:11px;color:#E88A9E;font-weight:500">Quiz-heavy, pricey 🚫</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:12px;background:rgba(255,255,255,0.5);border-radius:var(--r-lg);">
+            <span class="body-sm"><strong>WW (Weight Watchers)</strong></span>
+            <span style="font-size:11px;color:#E88A9E;font-weight:500">Points = restriction 🚫</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:12px;background:rgba(253,232,238,0.7);border-radius:var(--r-lg);border:1px solid rgba(242,168,184,0.3);">
+            <span class="body-sm"><strong>🌸 Bloom</strong></span>
+            <span style="font-size:11px;color:var(--bloom-rose);font-weight:600">Habits + identity ✓</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <div class="nav-item active" data-page="home" onclick="navigate('home')">
+        <div class="nav-icon">🏠</div>
+        <span class="nav-label">Home</span>
+      </div>
+      <div class="nav-item" data-page="habits" onclick="navigate('habits');renderGarden()">
+        <div class="nav-icon">🌱</div>
+        <span class="nav-label">Habits</span>
+      </div>
+      <div class="nav-item" data-page="learn" onclick="navigate('learn')">
+        <div class="nav-icon">📖</div>
+        <span class="nav-label">Learn</span>
+      </div>
+      <div class="nav-item" data-page="progress" onclick="navigate('progress')">
+        <div class="nav-icon">📈</div>
+        <span class="nav-label">Progress</span>
+      </div>
+      <div class="nav-item" data-page="profile" onclick="navigate('profile')">
+        <div class="nav-icon">🌸</div>
+        <span class="nav-label">Me</span>
+      </div>
+    </nav>
+
+  </div><!-- end app-shell -->
+</div><!-- end main-app -->
+
+<script src="app.js"></script>
+<script>
+// Onboarding confidence labels
+const confLabels = [
+  "Not confident at all — that's okay",
+  "A little unsure — totally normal",
+  "Somewhere in the middle",
+  "Feeling hopeful",
+  "Ready to go! 🌸"
+];
+
+function completeOnboarding() {
+  const nameEl = document.getElementById('name-input');
+  if (nameEl && nameEl.value) BloomState.user.name = nameEl.value;
+  localStorage.setItem('bloom_onboarded', 'true');
+  localStorage.setItem('bloom_user_name', BloomState.user.name);
+  OnboardingFlow.complete();
+  renderHomeStats();
+}
+
+function resetOnboarding() {
+  localStorage.removeItem('bloom_onboarded');
+  localStorage.removeItem('bloom_user_name');
+  document.getElementById('onboarding').style.display = 'block';
+  document.getElementById('main-app').style.display = 'none';
+  OnboardingFlow.step = 0;
+  OnboardingFlow.render();
+}
+
+// Update profile name from state
+document.addEventListener('DOMContentLoaded', () => {
+  const savedName = localStorage.getItem('bloom_user_name');
+  if (savedName) {
+    BloomState.user.name = savedName;
+    const pn = document.getElementById('profile-name');
+    if (pn) pn.textContent = savedName;
+  }
+  // Ready step name
+  const rn = document.getElementById('ready-name');
+  if (rn && BloomState.user.name) rn.textContent = BloomState.user.name + '\'s';
+});
+
+// ---- Service Worker Registration ----
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      // SW registration failed silently — app still works
+    });
+  });
+}
+
+// ---- Emotional Rescue Mode ----
+function triggerEmotionalRescue() {
+  const overlay = document.createElement('div');
+  overlay.style.cssText = `
+    position:fixed;inset:0;z-index:9999;
+    background:linear-gradient(135deg,rgba(44,36,56,0.96),rgba(60,48,75,0.98));
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:40px 32px;text-align:center;animation:pageIn 0.3s ease-out;
+  `;
+  overlay.innerHTML = `
+    <div style="font-size:3rem;margin-bottom:20px">🌸</div>
+    <h2 style="font-family:'Fraunces',serif;font-size:1.75rem;font-weight:300;color:white;margin-bottom:12px;line-height:1.2">
+      You don't have to <em style="color:#F2A8B8">feel good</em><br>to do one tiny thing.
+    </h2>
+    <p style="color:rgba(255,255,255,0.6);font-size:14px;margin-bottom:32px;line-height:1.7">
+      On hard days, one small act of self-care is more than enough.<br>
+      Choose one — that's your whole win today.
+    </p>
+    <div style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:320px;margin-bottom:32px">
+      <button onclick="rescueAction('breath')" style="padding:16px;border-radius:20px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);color:white;font-size:15px;cursor:pointer;transition:all 0.2s">
+        🫁 Take 3 slow breaths
+      </button>
+      <button onclick="rescueAction('water')" style="padding:16px;border-radius:20px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);color:white;font-size:15px;cursor:pointer;transition:all 0.2s">
+        💧 Drink one glass of water
+      </button>
+      <button onclick="rescueAction('stretch')" style="padding:16px;border-radius:20px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);color:white;font-size:15px;cursor:pointer;transition:all 0.2s">
+        🙆‍♀️ Roll your shoulders back
+      </button>
+      <button onclick="rescueAction('kind')" style="padding:16px;border-radius:20px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);color:white;font-size:15px;cursor:pointer;transition:all 0.2s">
+        💕 Say something kind to yourself
+      </button>
+    </div>
+    <button onclick="document.body.removeChild(document.getElementById('rescue-overlay'))" style="color:rgba(255,255,255,0.4);font-size:13px;background:none;border:none;cursor:pointer">
+      Close
+    </button>
+  `;
+  overlay.id = 'rescue-overlay';
+  document.body.appendChild(overlay);
+}
+
+function rescueAction(type) {
+  const messages = {
+    breath: { title: '3 breaths complete', msg: 'Your nervous system just shifted. That\'s real. 🫁', emoji: '🫁' },
+    water: { title: 'Water logged', msg: 'Hydration is self-care. Your body thanks you. 💧', emoji: '💧' },
+    stretch: { title: 'Shoulders back', msg: 'You just changed your posture — and how you feel. 🌸', emoji: '🙆‍♀️' },
+    kind: { title: 'Self-kindness practiced', msg: 'That took courage. You\'re worth talking to gently. 💕', emoji: '💕' },
+  };
+  const m = messages[type];
+  const overlay = document.getElementById('rescue-overlay');
+  overlay.innerHTML = `
+    <div style="font-size:4rem;margin-bottom:20px">${m.emoji}</div>
+    <h2 style="font-family:'Fraunces',serif;font-size:1.75rem;font-weight:300;color:white;margin-bottom:16px">${m.title}</h2>
+    <p style="color:rgba(255,255,255,0.7);font-size:15px;margin-bottom:40px;line-height:1.7">${m.msg}</p>
+    <p style="color:#F2A8B8;font-size:14px;font-style:italic;margin-bottom:32px">"Today counted. You showed up in the way you could."</p>
+    <button onclick="document.body.removeChild(document.getElementById('rescue-overlay'));showToast('Tiny win earned 🌸')" style="padding:18px 40px;border-radius:40px;background:linear-gradient(135deg,#F2A8B8,#D4C5E8);border:none;color:#2C2438;font-weight:600;font-size:16px;cursor:pointer">
+      That's my win for today ✓
+    </button>
+  `;
+  BloomState.user.totalWins++;
+}
+
+// ---- Tab from URL ----
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const tab = params.get('tab');
+  if (tab && document.getElementById('main-app').style.display !== 'none') {
+    navigate(tab);
+  }
+});
+
+// ---- Breathing Exercise ----
+function startBreathingExercise() {
+  const overlay = document.createElement('div');
+  overlay.style.cssText = `
+    position:fixed;inset:0;z-index:9999;
+    background:linear-gradient(135deg,#B8D4C0,#D4C5E8);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:40px;
+  `;
+  overlay.id = 'breath-overlay';
+
+  let phase = 0;
+  const phases = [
+    { label: 'Breathe in...', dur: 4000, scale: 1.6 },
+    { label: 'Hold...', dur: 2000, scale: 1.6 },
+    { label: 'Breathe out...', dur: 6000, scale: 1.0 },
+    { label: 'Hold...', dur: 2000, scale: 1.0 },
+  ];
+  let cycles = 0;
+  let interval;
+
+  overlay.innerHTML = `
+    <div id="breath-label" style="font-family:'Fraunces',serif;font-size:1.5rem;color:#2C2438;margin-bottom:40px">Breathe in...</div>
+    <div id="breath-circle" style="width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.5);display:flex;align-items:center;justify-content:center;font-size:3rem;transition:transform 4s ease-in-out;margin-bottom:40px">🌸</div>
+    <div id="breath-cycles" style="color:rgba(44,36,56,0.5);font-size:13px">Cycle 1 of 3</div>
+    <button onclick="clearInterval(window._breathInterval);document.body.removeChild(document.getElementById('breath-overlay'))" style="margin-top:32px;padding:12px 28px;border-radius:40px;background:rgba(255,255,255,0.6);border:none;color:#2C2438;font-weight:500;cursor:pointer">
+      Done
+    </button>
+  `;
+
+  document.body.appendChild(overlay);
+
+  function runPhase() {
+    const p = phases[phase % phases.length];
+    document.getElementById('breath-label').textContent = p.label;
+    document.getElementById('breath-circle').style.transform = `scale(${p.scale})`;
+    document.getElementById('breath-circle').style.transition = `transform ${p.dur / 1000}s ease-in-out`;
+    if (phase % phases.length === phases.length - 1) {
+      cycles++;
+      document.getElementById('breath-cycles').textContent = `Cycle ${Math.min(cycles + 1, 3)} of 3`;
+    }
+    if (cycles >= 3) {
+      setTimeout(() => {
+        const o = document.getElementById('breath-overlay');
+        if (o) o.innerHTML = `
+          <div style="font-size:3rem;margin-bottom:20px">🌿</div>
+          <h2 style="font-family:'Fraunces',serif;font-size:1.75rem;color:#2C2438;margin-bottom:12px">You just regulated your nervous system.</h2>
+          <p style="color:rgba(44,36,56,0.6);margin-bottom:32px">Cortisol is lower. Heart rate is calmer. That's real biology.</p>
+          <button onclick="document.body.removeChild(document.getElementById('breath-overlay'));showToast('Breathing exercise complete 🌸')" style="padding:16px 36px;border-radius:40px;background:#2C2438;color:white;border:none;font-weight:500;cursor:pointer">
+            Beautiful ✓
+          </button>
+        `;
+        clearInterval(window._breathInterval);
+      }, p.dur);
+      return;
+    }
+    phase++;
+  }
+
+  runPhase();
+  window._breathInterval = setInterval(() => {
+    runPhase();
+  }, phases[phase % phases.length]?.dur || 4000);
+}
+
+// Add rescue button to Low mood response
+const origSetMood = window.setMood;
+window.setMood = function(mood) {
+  origSetMood(mood);
+  if (mood === 'low') {
+    setTimeout(() => {
+      const existing = document.getElementById('rescue-btn');
+      if (!existing) {
+        const btn = document.createElement('button');
+        btn.id = 'rescue-btn';
+        btn.className = 'btn btn-ghost btn-sm';
+        btn.style.cssText = 'display:block;margin:12px auto 0;';
+        btn.textContent = '💕 Open rescue mode';
+        btn.onclick = () => { btn.remove(); triggerEmotionalRescue(); };
+        const emotionRow = document.querySelector('.emotion-row');
+        if (emotionRow) emotionRow.parentNode.insertAdjacentElement('afterend', btn);
+      }
+    }, 2500);
+  }
+};
+</script>
+
+</body>
+</html>
